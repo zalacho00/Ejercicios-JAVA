@@ -6,7 +6,7 @@ import java.util.Deque;
 public class EjercicioPila {
     public static void main(String[] args) {
         Deque<Character> caracter = new ArrayDeque<>();
-        String palabra = "(jfao";
+        String palabra = "{[()]}";
         boolean esValido = true;
 
         for(int i = 0; i < palabra.length(); i++){
