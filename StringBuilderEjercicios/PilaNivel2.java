@@ -26,9 +26,11 @@ class PilaNivel2 {
                 
             }
         }
-        while(!pila.isEmpty()){
-            System.out.println("Abertura sin cierre en el indice: " + pila.pop());
-            if(pila.isEmpty()) return;
+        if(!pila.isEmpty()){
+            while(!pila.isEmpty()){
+                System.out.println("Abertura sin cierre en el indice: " + pila.pop());
+            }
+            return;
         }
         System.out.println(indices.toString());
     }
