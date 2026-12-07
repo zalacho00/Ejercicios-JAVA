@@ -7,7 +7,7 @@ public class MatryoshkasNivel1 {
     public static void main(String[] args) {
         Deque<Integer> pila = new ArrayDeque<>();
         StringBuilder palabra = new StringBuilder();
-        String desorden = "3[a2[b]c]";
+        String desorden = "3[ab";
         int num = 0;
 
         for(int i = 0; i < desorden.length(); i++){
@@ -15,6 +15,7 @@ public class MatryoshkasNivel1 {
             
             if(Character.isDigit(actual)){
                 num = actual - '0'; // Convert char to int
+                
 
             }else if(actual != ']' && actual != '['){
                 palabra.append(actual);
