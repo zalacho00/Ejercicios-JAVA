@@ -1,5 +1,7 @@
 package StringBuilderEjercicios;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class CifradoCesarUpadate {
     public static void desplazar(StringBuilder palabra, int des){
@@ -63,12 +65,84 @@ public class CifradoCesarUpadate {
         }
     }
 
+    // OPCION 2
+
+    public static String metodo2(StringBuilder palabra, int des){
+        for(int i = 0; i < palabra.length(); i++){
+            char current = palabra.charAt(i);
+            
+            if(current >= 'a' && current <= 'z'){
+                palabra.setCharAt(i, (char) ((current - 'a' + des) %26 + 'a'));
+            }else if(current >= 'A' && current <= 'Z'){
+                palabra.setCharAt(i, (char) ((current - 'A' + des) %26 + 'A'));
+            }
+        }
+        System.out.println("palabra cifrada: "+ palabra.toString());
+        return palabra.toString();
+        
+    }
+
+    public static void decifrar2(StringBuilder palabra, int desp){
+        StringBuilder palabraCifrada = new StringBuilder(metodo2(palabra, desp));
+        StringBuilder construccion = new StringBuilder();
+        Pattern p = Pattern.compile("\\s");
+        
+
+        for(int j = 0; j < 26; j++){
+            int despla = j;
+            
+            for(int i = 0; i < palabraCifrada.length(); i++){
+            
+                char current = palabraCifrada.charAt(i);
+            
+                if(current >= 'a' && current <= 'z'){
+                    palabraCifrada.setCharAt(i, (char) ((current - 'a' + despla) % 26 + 'a'));
+                }else if(current >= 'A' && current <= 'Z'){
+                    palabraCifrada.setCharAt(i, (char) ((current - 'A' + despla) % 26 + 'A'));
+                }
+            }
+            Matcher match = p.matcher(palabraCifrada);
+            for(int i = 0; i < palabraCifrada.length();){
+                while(i < palabraCifrada.length() && !match.find()){
+                    construccion.append(palabraCifrada.charAt(i));
+                    i++;
+                }
+
+                if(construccion.toString().toLowerCase().equals("the") ||
+                  construccion.toString().toLowerCase().equals("over") ||
+                  construccion.toString().toLowerCase().equals("and") ||
+                  construccion.toString().toLowerCase().equals("what")){
+
+                    System.out.println("la palabra decifrada es: " + palabraCifrada.toString());
+                }
+                construccion.setLength(0);
+            }
+        }
+    }
+
 
     public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
         StringBuilder palabra = new StringBuilder("The quick brown fox jumps over the lazy dog");
         int desplazamiento = 3;
-
-        desplazar(palabra, desplazamiento);
         
+        System.out.println("elije una opcion para hacer el proceso:\n1. busqueda por letra\n2. busqueda por palabra");
+        int opcion = scan.nextInt();
+
+        switch(opcion){
+            case 1:
+                desplazar(palabra, desplazamiento);
+                break;
+
+            case 2: 
+                decifrar2(palabra, desplazamiento);
+                break;
+
+            default:
+                System.out.println("Opcion incorrecta. saliendo...");
+                scan.close();
+                return;
+        }
+        scan.close();
     }
 }
