@@ -10,6 +10,7 @@ class EncuentraPrimerIndice {
        if(!(haystack.length() >= 1 && needle.length() <= Math.pow(10, 4))){
             return -1;
        }
+       
        // tambien pude hacerlo con una subcaena, usando i,j, y recorrer el string, pero opte por el stringBuilder
        for(int j = 0; j < haystack.length(); j++){
             for(int i = j; i < haystack.length();){
@@ -19,16 +20,13 @@ class EncuentraPrimerIndice {
                     if(palabra.toString().matches(needle) && palabra.length() == needle.length()){
                         return j;
                     }
-                    
                 }
                 break;
             }
             palabra.setLength(0);
        }
-        
        return -1;
     }
-
 
     public static void main(String[] args){
         String haystack = "google";
